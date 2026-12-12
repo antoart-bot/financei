@@ -1,0 +1,1 @@
+{"name":"financi","version":"1.0.0","private":true,"type":"module","scripts":{"check":"node --check app.js && node --check firebase.js && node --check js/*.js"},"description":"Aplicativo de controle financeiro pessoal"}
