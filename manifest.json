@@ -1,0 +1,10 @@
+{
+  "name": "Finance — Sua vida financeira",
+  "short_name": "Finance",
+  "description": "Organize suas contas e acompanhe seu dinheiro.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#171717",
+  "theme_color": "#171717",
+  "icons": []
+}

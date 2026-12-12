@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171717">
+  <meta name="description" content="Organize suas contas e acompanhe sua vida financeira.">
+  <title>Finance — Sua vida financeira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a href="#" class="brand" aria-label="Finance início">
+      <span class="brand-symbol brand-mark">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 9H15L25 32L21 41L5 9Z" fill="#F07832"/>
+          <path d="M33 9H43L27 41H21L25 32L33 9Z" fill="#F05A9D"/>
+        </svg>
+      </span>
+      <span>finance<span class="brand-dot">.</span></span>
+    </a>
+
+    <div class="sidebar-label">MENU PRINCIPAL</div>
+    <nav class="navigation">
+      <a href="#inicio" class="nav-item active"><i data-lucide="layout-dashboard"></i><span>Visão geral</span></a>
+      <a href="#contas" class="nav-item"><i data-lucide="receipt"></i><span>Minhas contas</span></a>
+      <a href="#contas" class="nav-item"><i data-lucide="calendar-days"></i><span>Organização mensal</span></a>
+      <a href="#resumo" class="nav-item"><i data-lucide="chart-no-axes-combined"></i><span>Relatórios</span></a>
+    </nav>
+
+    <div class="sidebar-label organization-label">ORGANIZAÇÃO</div>
+    <nav class="navigation">
+      <a href="#contas" class="nav-item"><i data-lucide="repeat"></i><span>Recorrentes</span></a>
+      <a href="#resumo" class="nav-item"><i data-lucide="target"></i><span>Minhas metas</span></a>
+      <a href="#contas" class="nav-item"><i data-lucide="bell"></i><span>Lembretes</span></a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a href="#" class="nav-item" id="settingsLink"><i data-lucide="settings-2"></i><span>Configurações</span></a>
+      <div class="user-profile">
+        <div class="user-avatar">A</div>
+        <div class="user-details"><strong>Meu espaço</strong><span>Conta pessoal</span></div>
+        <i data-lucide="more-horizontal"></i>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content" id="inicio">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow" id="todayLabel">SEU PAINEL FINANCEIRO</div>
+        <h1>Bom dia<span class="greeting-dot">.</span></h1>
+        <p>Um novo dia para cuidar do seu dinheiro.</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="notification-button" id="notificationButton" aria-label="Avisos"><i data-lucide="bell"></i><span></span></button>
+        <div class="top-avatar">A</div>
+      </div>
+    </header>
+
+    <section class="welcome-banner">
+      <div class="banner-decoration decoration-one"></div><div class="banner-decoration decoration-two"></div>
+      <div class="balance-content">
+        <div class="balance-heading"><span class="balance-indicator"></span>SALDO DISPONÍVEL
+          <button class="balance-eye" id="toggleBalance" aria-label="Ocultar saldo"><i data-lucide="eye"></i></button>
+        </div>
+        <div class="balance-value" id="balanceValue">R$ 0,00</div>
+        <div class="balance-caption"><span class="balance-caption-icon"><i data-lucide="wallet"></i></span>Entradas recebidas menos contas pagas.</div>
+      </div>
+      <div class="banner-actions">
+        <button class="add-button" id="newMovementButton"><i data-lucide="plus"></i>Nova movimentação</button>
+        <span>CONTROLE SEU DINHEIRO COM INTENÇÃO.</span>
+      </div>
+      <div class="banner-orbit orbit-one"></div><div class="banner-orbit orbit-two"></div><div class="banner-circle"></div>
+    </section>
+
+    <section class="overview-section" id="resumo">
+      <div class="section-heading">
+        <div><span class="section-kicker">VISÃO DO MÊS</span><h2>Seu resumo</h2></div>
+        <div class="period-button"><i data-lucide="calendar"></i><span id="monthLabel"></span></div>
+      </div>
+      <div class="summary-grid">
+        <article class="summary-card">
+          <div class="summary-top"><div class="summary-icon income-icon"><i data-lucide="arrow-down-left"></i></div><span class="summary-description">ENTRADAS RECEBIDAS</span></div>
+          <strong class="summary-value" id="incomeValue">R$ 0,00</strong><span class="summary-footnote">Dinheiro que entrou neste mês</span>
+        </article>
+        <article class="summary-card">
+          <div class="summary-top"><div class="summary-icon expense-icon"><i data-lucide="arrow-up-right"></i></div><span class="summary-description">CONTAS PAGAS</span></div>
+          <strong class="summary-value" id="expenseValue">R$ 0,00</strong><span class="summary-footnote">Dinheiro que saiu neste mês</span>
+        </article>
+        <article class="summary-card">
+          <div class="summary-top"><div class="summary-icon pending-icon"><i data-lucide="clock-3"></i></div><span class="summary-description">PENDÊNCIAS</span></div>
+          <strong class="summary-value" id="pendingValue">0</strong><span class="summary-footnote">Contas aguardando pagamento</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="bills-section" id="contas">
+      <div class="section-heading">
+        <div><span class="section-kicker">ACOMPANHAMENTO</span><h2>Próximas contas</h2></div>
+        <button class="see-all" id="showAllButton">Ver todas <i data-lucide="arrow-up-right"></i></button>
+      </div>
+      <div class="list-toolbar">
+        <div class="filter-tabs" role="group" aria-label="Filtrar movimentações">
+          <button class="filter-tab active" data-filter="all">Todas</button>
+          <button class="filter-tab" data-filter="pending">Pendentes</button>
+          <button class="filter-tab" data-filter="paid">Concluídas</button>
+        </div>
+        <span id="accountCount" class="account-count">0 movimentações</span>
+      </div>
+      <div id="accountsList" class="accounts-list"></div>
+      <div class="empty-state" id="emptyState">
+        <div class="empty-illustration"><div class="illustration-circle"><i data-lucide="receipt-text"></i></div><span class="illustration-spark spark-one">✳</span><span class="illustration-spark spark-two">✳</span></div>
+        <h3>Tudo tranquilo por aqui.</h3>
+        <p>Adicione suas contas e entradas para acompanhar seu planejamento financeiro.</p>
+        <button class="empty-button"><i data-lucide="plus"></i>Adicionar primeira conta</button>
+      </div>
+    </section>
+
+    <footer class="footer"><span>FINANCE © <span id="yearLabel"></span></span><span>Pequenas escolhas. Grandes conquistas.</span></footer>
+  </main>
+</div>
+
+<div class="modal-overlay" id="accountModal" aria-hidden="true">
+  <div class="account-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-header">
+      <div><span class="section-kicker">ORGANIZAÇÃO FINANCEIRA</span><h2 id="modalTitle">Nova movimentação<span>.</span></h2><p>Registre uma entrada ou conta para acompanhar seu dinheiro.</p></div>
+      <button class="modal-close" id="closeAccountModal" aria-label="Fechar"><i data-lucide="x"></i></button>
+    </div>
+    <form id="accountForm">
+      <label>Tipo de movimentação
+        <select id="accountType" required><option value="expense">Conta / saída</option><option value="income">Entrada de dinheiro</option></select>
+      </label>
+      <label>Descrição
+        <input type="text" id="accountName" placeholder="Ex.: Conta de energia ou salário" maxlength="70" required>
+      </label>
+      <label>Valor
+        <input type="number" id="accountAmount" placeholder="0,00" min="0.01" step="0.01" required>
+      </label>
+      <div class="modal-fields">
+        <label>Data
+          <input type="date" id="accountDueDate" required>
+        </label>
+        <label>Categoria
+          <select id="accountCategory" required>
+            <option value="">Selecione</option><option>Moradia</option><option>Alimentação</option><option>Transporte</option><option>Educação</option><option>Saúde</option><option>Assinaturas</option><option>Salário</option><option>Freelance</option><option>Outros</option>
+          </select>
+        </label>
+      </div>
+      <div class="modal-actions"><button type="button" class="modal-cancel" id="cancelAccountModal">Cancelar</button><button type="submit" class="add-button"><i data-lucide="plus"></i>Salvar movimentação</button></div>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="script.js"></script>
+</body>
+</html>
