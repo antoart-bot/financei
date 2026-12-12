@@ -18,7 +18,7 @@ export function mountLayout(active) {
       <div class="brand">finan<span>ci</span>.</div>
       <div class="nav-label">MENU PRINCIPAL</div>
       <nav class="nav">${links}</nav>
-      <div class="side-bottom"><div class="profile"><small data-user-email>Iniciando FINANCI…</small><small>Uso pessoal · sessão privada</small></div></div>
+      <div class="side-bottom"><button class="notify-button" id="enableNotifications">♧ Ativar notificações</button><div class="profile"><small data-user-email>Iniciando FINANCI…</small><small>Uso pessoal · sessão privada</small></div></div>
     </aside>
     <header class="mobile-header">
       <div class="brand">finan<span style="color:var(--orange)">ci</span>.</div>

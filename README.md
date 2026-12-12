@@ -8,7 +8,7 @@ Aplicativo web responsivo com páginas independentes, Firebase Authentication, C
 - Dados separados por UID em `users/{uid}`.
 - Dashboard mensal com entradas, saídas, saldo, contas pendentes, parcelas pagas, vencimentos e movimentações recentes.
 - Cadastro, edição e exclusão de contas.
-- Parcelamentos com cálculo de parcela, avanço mensal do vencimento, registro transacional de pagamento e opção de desfazer o pagamento mais recente.
+- Parcelamentos com valor da parcela informado manualmente, avanço mensal do vencimento, registro transacional de pagamento e opção de desfazer o pagamento mais recente.
 - Histórico individual das parcelas em `accounts/{accountId}/payments`.
 - Cadastro, edição e exclusão de entradas e saídas.
 - Relatório mensal com filtro de mês, totais e histórico.
@@ -83,7 +83,7 @@ Cada leitura e gravação usa o UID autenticado. As regras negam acesso aos cami
 
 ## Observações importantes
 
-- O valor da última parcela ajusta eventual diferença de centavos para que a soma das parcelas corresponda ao valor total.
+- O valor informado por parcela é respeitado. O total da conta é calculado pela multiplicação do valor da parcela pela quantidade; para preservar o total, o FINANCI só ajusta eventual diferença de centavos na última parcela quando necessário.
 - O pagamento de parcela usa transação do Firestore e ID determinístico por número de parcela para evitar duplicidade em cliques repetidos ou concorrentes.
 - Ao desfazer, o sistema remove apenas a última parcela paga e restaura o vencimento anterior.
 - Para preservar o histórico, depois do primeiro pagamento não é permitido alterar valor total ou quantidade de parcelas da conta. Edite esses dados antes do primeiro pagamento ou cadastre uma nova conta corrigida.
@@ -106,3 +106,12 @@ O ZIP foi validado quanto à estrutura e sintaxe dos módulos JavaScript. O func
 O FINANCI inicia uma sessão anônima do Firebase automaticamente. Não é necessário e-mail ou senha. No Firebase Console do projeto `fina-72f2d`, abra **Authentication → Sign-in method** e habilite **Anonymous (Anônimo)**. Mantenha as regras de Firestore do projeto: elas exigem usuário autenticado e limitam cada pessoa ao próprio UID; não abra o banco publicamente.
 
 A sessão anônima fica salva neste navegador. Se os dados do site/navegador forem apagados, ou se você trocar de navegador/dispositivo, poderá perder o acesso aos dados vinculados àquela sessão. O modo sem login não oferece recuperação de conta. Para uso em mais de um dispositivo ou recuperação garantida, será necessário vincular a sessão a uma conta posteriormente.
+
+
+## Melhorias desta versão
+- Confirmações de pagamento, exclusão e desfazer usam caixas personalizadas do FINANCI.
+- Cadastro de contas permite informar o valor original, a quantidade de parcelas e o valor exato de cada parcela. O FINANCI calcula o total efetivo e mostra a diferença como taxa/juros ou desconto. Exemplo: R$ 1.500,00 em 3 parcelas de R$ 512,00 resulta em total de R$ 1.536,00 e R$ 36,00 de taxa/juros.
+- O botão "Ativar notificações" pede permissão e verifica contas que vencem hoje ou em 3 dias quando o app é aberto.
+
+### Limite das notificações
+Esta versão verifica vencimentos ao abrir/usar o aplicativo. Para enviar notificações push com o FINANCI totalmente fechado, ainda é necessário configurar Firebase Cloud Messaging (chaves VAPID) e um serviço de envio no servidor (por exemplo, Cloud Functions). A permissão do navegador, sozinha, não agenda notificações confiáveis em segundo plano.
